@@ -1,0 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-ibm-blue: #0f62fe;
+  --color-ibm-black: #161616;
+  --color-ibm-gray: #f4f4f4;
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-white text-ibm-black antialiased;
+  }
+}
+
+.ibm-grid {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  gap: 1rem;
+}
+
+@media (max-width: 1024px) {
+  .ibm-grid {
+    grid-template-columns: repeat(8, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .ibm-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
